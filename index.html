@@ -2,254 +2,320 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="BrandNest helps businesses grow with professional websites, branding, social media management and digital marketing.">
-  <title>BrandNest | Build Your Digital Presence</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#21152f">
+<meta name="description" content="BrandNest creates premium websites, brand identities and digital growth experiences for ambitious businesses.">
+<title>BrandNest — Digital Experiences That Move Brands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<div class="scroll-progress" id="scrollProgress"></div>
+
 <header class="header">
   <a href="#home" class="brand">
-    <img src="brandnest-logo.png" alt="BrandNest Logo">
+    <img src="brandnest-logo.png" alt="BrandNest">
   </a>
-  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
   <nav id="navigation">
     <a href="#home">Home</a>
     <a href="#services">Services</a>
-    <a href="#work">Our Work</a>
+    <a href="#work">Portfolio</a>
     <a href="#pricing">Pricing</a>
-    <a href="#contact" class="nav-contact">Let's Talk ↗</a>
+    <a href="#contact" class="nav-cta">Let's Talk ↗</a>
   </nav>
 </header>
 
 <main>
+
 <section class="hero" id="home">
-  <div class="hero-content">
-    <span class="eyebrow">YOUR DIGITAL GROWTH PARTNER</span>
-    <h1>Make Your Brand<br><span>Impossible to Ignore.</span></h1>
-    <p>We create meaningful digital experiences that help businesses build trust, reach more people and grow with confidence.</p>
+  <canvas id="particleCanvas"></canvas>
+  <div class="hero-glow glow-one"></div>
+  <div class="hero-glow glow-two"></div>
+
+  <div class="hero-content reveal">
+    <div class="eyebrow light-eyebrow">
+      <span class="eyebrow-dot"></span>
+      CREATIVE DIGITAL STUDIO
+    </div>
+
+    <h1>
+      We don't just build websites.
+      <span class="gradient-text" id="heroText">We build brand experiences.</span>
+    </h1>
+
+    <p>
+      Your business deserves more than an online presence.
+      We turn ideas into memorable digital experiences that
+      make people stop, explore and connect.
+    </p>
+
     <div class="hero-actions">
-      <a class="btn primary" href="#work">Explore Our Work ↗</a>
-      <a class="btn secondary" href="#contact">Start a Project</a>
+      <a href="#work" class="btn btn-gold">Explore Our Work <span>↗</span></a>
+      <a href="#contact" class="btn btn-glass">Start a Project <span>↗</span></a>
     </div>
-    <div class="hero-note">
-      <span class="note-line"></span>
-      Websites · Branding · Digital Marketing
+
+    <div class="hero-meta">
+      <span>WEBSITES</span><i></i>
+      <span>BRANDING</span><i></i>
+      <span>DIGITAL GROWTH</span>
     </div>
   </div>
-  <div class="hero-visual">
-    <div class="hero-image-frame">
-      <img src="brandnest-logo.png" alt="BrandNest">
+
+  <div class="hero-side reveal">
+    <div class="logo-glass">
+      <div class="logo-orbit orbit-one"></div>
+      <div class="logo-orbit orbit-two"></div>
+      <img src="brandnest-logo.png" alt="BrandNest original logo">
+      <span class="logo-caption">IDEAS INTO IMPACT ✦</span>
     </div>
-    <div class="floating-tag">Ideas into Impact ✦</div>
-    <div class="decor decor-one"></div>
-    <div class="decor decor-two"></div>
+    <div class="floating-note note-top">Creative thinking <span>✳</span></div>
+    <div class="floating-note note-bottom">Digital made meaningful <span>↗</span></div>
+  </div>
+
+  <a href="#about" class="scroll-cue"><span></span> SCROLL TO EXPLORE</a>
+</section>
+
+<section class="intro section-light" id="about">
+  <div class="section-kicker reveal">01 / THE BRANDNEST APPROACH</div>
+  <div class="intro-main reveal">
+    <h2>Ordinary businesses.<br>
+      <span class="text-fill">Extraordinary possibilities.</span>
+    </h2>
+    <p>
+      BrandNest is a digital solutions partner for businesses
+      looking to establish or strengthen their online presence.
+      We combine thoughtful design, purposeful technology and
+      creative direction to help brands stand apart.
+    </p>
+  </div>
+  <div class="intro-bottom">
+    <span>THINK DIFFERENTLY.</span>
+    <span>DESIGN INTENTIONALLY.</span>
+    <span>GROW CONFIDENTLY.</span>
   </div>
 </section>
 
-<section class="intro section-pad">
-  <div class="intro-label">01 / WHO WE ARE</div>
-  <div class="intro-content">
-    <h2>Good businesses deserve<br><span>a great digital identity.</span></h2>
-    <p>BrandNest is a digital solutions partner for businesses looking to establish or strengthen their online presence. From your first website to ongoing digital marketing, we bring your brand together with clarity and purpose.</p>
-  </div>
-</section>
-
-<section class="services section-pad" id="services">
-  <div class="section-heading">
+<section class="services section-lavender" id="services">
+  <div class="section-heading reveal">
     <div>
-      <span class="eyebrow">WHAT WE DO</span>
-      <h2>Solutions that move<br><span>your business forward.</span></h2>
+      <span class="section-kicker">02 / WHAT WE CREATE</span>
+      <h2>Digital solutions.<br><span>Designed with purpose.</span></h2>
     </div>
-    <p>Everything you need to present your business professionally and connect with the right audience.</p>
+    <p>From your first digital impression to ongoing brand growth, we help bring every part of your online presence together.</p>
   </div>
 
   <div class="service-grid">
-    <article class="service-card">
-      <span class="service-number">01</span>
-      <div class="service-icon">⌘</div>
+    <article class="service-card reveal">
+      <span class="service-no">01</span>
+      <div class="service-symbol">⌘</div>
       <h3>Website Design & Development</h3>
-      <p>Modern, responsive websites designed to showcase your business and turn visitors into enquiries.</p>
+      <p>Responsive, visually engaging websites designed to showcase your business and generate enquiries.</p>
+      <span class="service-bottom">EXPLORE DIGITAL ↗</span>
     </article>
-    <article class="service-card">
-      <span class="service-number">02</span>
-      <div class="service-icon">◎</div>
+
+    <article class="service-card reveal">
+      <span class="service-no">02</span>
+      <div class="service-symbol">◎</div>
       <h3>Social Media Management</h3>
-      <p>Consistent social media presence through content planning, creative posts and monthly management.</p>
+      <p>Consistent content planning, creative posts and monthly social media management for your brand.</p>
+      <span class="service-bottom">BUILD PRESENCE ↗</span>
     </article>
-    <article class="service-card">
-      <span class="service-number">03</span>
-      <div class="service-icon">↗</div>
+
+    <article class="service-card reveal">
+      <span class="service-no">03</span>
+      <div class="service-symbol">↗</div>
       <h3>Meta Ads</h3>
-      <p>Campaign setup and management to help your business reach relevant audiences on Facebook and Instagram.</p>
+      <p>Campaign planning and management to connect your business with relevant audiences.</p>
+      <span class="service-bottom">REACH FURTHER ↗</span>
     </article>
-    <article class="service-card">
-      <span class="service-number">04</span>
-      <div class="service-icon">⌖</div>
+
+    <article class="service-card reveal">
+      <span class="service-no">04</span>
+      <div class="service-symbol">⌖</div>
       <h3>Google Business Profile</h3>
-      <p>Business profile setup and optimisation to improve how customers discover your business locally.</p>
+      <p>Profile setup and optimisation to help customers discover your business locally.</p>
+      <span class="service-bottom">BE DISCOVERED ↗</span>
     </article>
-    <article class="service-card">
-      <span class="service-number">05</span>
-      <div class="service-icon">✳</div>
+
+    <article class="service-card reveal">
+      <span class="service-no">05</span>
+      <div class="service-symbol">✳</div>
       <h3>Logo & Brand Identity</h3>
-      <p>Distinctive visual identities that give your business a consistent and recognisable look.</p>
+      <p>Distinctive visual identities that give your business a recognisable and consistent personality.</p>
+      <span class="service-bottom">DEFINE YOUR BRAND ↗</span>
     </article>
   </div>
 </section>
 
-<section class="portfolio section-pad" id="work">
-  <div class="section-heading">
+<section class="work-section" id="work">
+  <div class="work-heading reveal">
     <div>
-      <span class="eyebrow">SELECTED PROJECTS</span>
-      <h2>Work that speaks<br><span>for itself.</span></h2>
+      <span class="section-kicker">03 / SELECTED PROJECTS</span>
+      <h2>Different industries.<br><span>One creative mindset.</span></h2>
     </div>
-    <p>A selection of website concepts and digital experiences created across different business categories.</p>
+    <p>Explore a selection of digital concepts and website experiences across fashion, food, hospitality and more.</p>
   </div>
 
-  <div class="portfolio-grid">
-    <a class="project-card" href="https://kainchi-iota.vercel.app/" target="_blank" rel="noopener">
-      <div class="project-image">
-        <img src="kainchi-hero.png" alt="Kainchi Club website">
-        <img class="project-detail" src="kainchi-collections.png" alt="Kainchi Club collections">
-        <span class="project-arrow">↗</span>
+  <div class="work-track" id="workTrack">
+
+    <a class="work-card" href="https://kainchi-iota.vercel.app/" target="_blank" rel="noopener">
+      <div class="work-image">
+        <img src="kainchi-hero.png" alt="Kainchi Club website preview">
+        <img class="work-inset" src="kainchi-collections.png" alt="Kainchi Club collections">
+        <span class="work-index">01 / FASHION</span>
+        <span class="work-open">↗</span>
       </div>
-      <div class="project-info">
+      <div class="work-info">
         <div><h3>Kainchi Club</h3><p>Fashion · E-commerce Concept</p></div>
-        <span>01</span>
+        <span>EXPLORE PROJECT ↗</span>
       </div>
     </a>
 
-    <a class="project-card" href="https://mithila-makhana-3d.mithilaheritage.workers.dev/" target="_blank" rel="noopener">
-      <div class="project-image">
-        <img src="mithila-hero.png" alt="Mithila Heritage website">
-        <img class="project-detail" src="mithila-products.png" alt="Mithila Heritage products">
-        <span class="project-arrow">↗</span>
+    <a class="work-card" href="https://mithila-makhana-3d.mithilaheritage.workers.dev/" target="_blank" rel="noopener">
+      <div class="work-image">
+        <img src="mithila-hero.png" alt="Mithila Heritage website preview">
+        <img class="work-inset" src="mithila-products.png" alt="Mithila Heritage products">
+        <span class="work-index">02 / FOOD BRAND</span>
+        <span class="work-open">↗</span>
       </div>
-      <div class="project-info">
+      <div class="work-info">
         <div><h3>Mithila Heritage</h3><p>Food Brand · Product Showcase</p></div>
-        <span>02</span>
+        <span>EXPLORE PROJECT ↗</span>
       </div>
     </a>
 
-    <a class="project-card" href="https://houseofheaven.mithilaheritage.workers.dev/" target="_blank" rel="noopener">
-      <div class="project-image">
-        <img src="heavens-hero.png" alt="House of Heavens website">
-        <img class="project-detail" src="heavens-rooms.png" alt="House of Heavens rooms">
-        <span class="project-arrow">↗</span>
+    <a class="work-card" href="https://houseofheaven.mithilaheritage.workers.dev/" target="_blank" rel="noopener">
+      <div class="work-image">
+        <img src="heavens-hero.png" alt="House of Heavens website preview">
+        <img class="work-inset" src="heavens-rooms.png" alt="Hotel room showcase">
+        <span class="work-index">03 / HOSPITALITY</span>
+        <span class="work-open">↗</span>
       </div>
-      <div class="project-info">
+      <div class="work-info">
         <div><h3>House of Heavens</h3><p>Hospitality · Hotel Showcase</p></div>
-        <span>03</span>
+        <span>EXPLORE PROJECT ↗</span>
       </div>
     </a>
 
-    <a class="project-card" href="https://tandoor-lab.mithilaheritage.workers.dev/" target="_blank" rel="noopener">
-      <div class="project-image">
-        <img src="tandoor-hero.png" alt="Tandoor Lab website">
-        <img class="project-detail" src="tandoor-menu.png" alt="Tandoor Lab menu">
-        <span class="project-arrow">↗</span>
+    <a class="work-card" href="https://tandoor-lab.mithilaheritage.workers.dev/" target="_blank" rel="noopener">
+      <div class="work-image">
+        <img src="tandoor-hero.png" alt="Tandoor Lab website preview">
+        <img class="work-inset" src="tandoor-menu.png" alt="Tandoor Lab menu">
+        <span class="work-index">04 / RESTAURANT</span>
+        <span class="work-open">↗</span>
       </div>
-      <div class="project-info">
+      <div class="work-info">
         <div><h3>Tandoor Lab</h3><p>Restaurant · Digital Menu</p></div>
-        <span>04</span>
+        <span>EXPLORE PROJECT ↗</span>
       </div>
     </a>
 
-    <a class="project-card" href="https://bawarchi.mithilaheritage.workers.dev/" target="_blank" rel="noopener">
-      <div class="project-image">
-        <img src="bawarchi-hero.png" alt="Bawarchi website">
-        <img class="project-detail" src="bawarchi-menu.png" alt="Bawarchi menu">
-        <span class="project-arrow">↗</span>
+    <a class="work-card" href="https://bawarchi.mithilaheritage.workers.dev/" target="_blank" rel="noopener">
+      <div class="work-image">
+        <img src="bawarchi-hero.png" alt="Bawarchi website preview">
+        <img class="work-inset" src="bawarchi-menu.png" alt="Bawarchi menu">
+        <span class="work-index">05 / FOOD & BEVERAGE</span>
+        <span class="work-open">↗</span>
       </div>
-      <div class="project-info">
+      <div class="work-info">
         <div><h3>Bawarchi</h3><p>Food & Beverage · Website Concept</p></div>
-        <span>05</span>
+        <span>EXPLORE PROJECT ↗</span>
       </div>
     </a>
+
+  </div>
+  <div class="work-controls">
+    <span>DRAG / SWIPE TO EXPLORE</span>
+    <div><button id="workPrev" aria-label="Previous project">←</button><button id="workNext" aria-label="Next project">→</button></div>
   </div>
   <p class="portfolio-note">Selected portfolio includes concept and demonstration projects. Features and integrations may vary by project.</p>
 </section>
 
-<section class="process section-pad">
-  <div class="section-heading">
+<section class="process-section section-dark">
+  <div class="section-heading reveal">
     <div>
-      <span class="eyebrow">HOW WE WORK</span>
-      <h2>Simple process.<br><span>Thoughtful execution.</span></h2>
+      <span class="section-kicker light-eyebrow">04 / HOW WE WORK</span>
+      <h2>A clear process.<br><span>Better possibilities.</span></h2>
     </div>
+    <p>Every good digital experience begins with understanding the business behind it.</p>
   </div>
-  <div class="process-grid">
-    <div><span>01</span><h3>Discover</h3><p>We understand your business, audience and goals.</p></div>
-    <div><span>02</span><h3>Plan</h3><p>We define the right approach, scope and timeline.</p></div>
-    <div><span>03</span><h3>Create</h3><p>We design and build your digital experience.</p></div>
-    <div><span>04</span><h3>Deliver</h3><p>We review, refine and hand over the final work.</p></div>
+
+  <div class="process-list">
+    <div class="process-item reveal"><span>01</span><div><h3>Discover</h3><p>Understanding your business, audience and objectives.</p></div><b>↗</b></div>
+    <div class="process-item reveal"><span>02</span><div><h3>Plan</h3><p>Defining the right creative direction, scope and timeline.</p></div><b>↗</b></div>
+    <div class="process-item reveal"><span>03</span><div><h3>Create</h3><p>Designing and developing your digital experience.</p></div><b>↗</b></div>
+    <div class="process-item reveal"><span>04</span><div><h3>Deliver</h3><p>Reviewing, refining and handing over the final work.</p></div><b>↗</b></div>
   </div>
 </section>
 
-<section class="pricing section-pad" id="pricing">
-  <div class="section-heading">
+<section class="pricing section-lavender" id="pricing">
+  <div class="section-heading reveal">
     <div>
-      <span class="eyebrow">TRANSPARENT STARTING POINTS</span>
-      <h2>Choose your next<br><span>growth stage.</span></h2>
+      <span class="section-kicker">05 / INVEST IN YOUR PRESENCE</span>
+      <h2>Your next stage<br><span>starts here.</span></h2>
     </div>
-    <p>Packages can be tailored to your business requirements. Final pricing depends on scope and deliverables.</p>
+    <p>Choose a starting point. We will tailor the final scope and deliverables to your business requirements.</p>
   </div>
+
   <div class="pricing-grid">
-    <article class="price-card">
+    <article class="price-card reveal">
       <span class="price-label">STARTER</span>
       <h3>Build your presence.</h3>
       <div class="price">₹15,000 <small>– ₹20,000</small></div>
       <p>For businesses taking their first step online.</p>
-      <a href="#contact" class="price-link">Discuss this package ↗</a>
+      <a href="#contact">DISCUSS PACKAGE ↗</a>
     </article>
-    <article class="price-card featured">
-      <span class="price-label">GROWTH</span>
+
+    <article class="price-card featured-price reveal">
+      <span class="price-label">GROWTH · POPULAR</span>
       <h3>Grow with confidence.</h3>
       <div class="price">₹30,000 <small>– ₹35,000</small></div>
       <p>For businesses ready to build a stronger digital presence.</p>
-      <a href="#contact" class="price-link">Discuss this package ↗</a>
+      <a href="#contact">DISCUSS PACKAGE ↗</a>
     </article>
-    <article class="price-card">
+
+    <article class="price-card reveal">
       <span class="price-label">PRO GROWTH</span>
       <h3>Make a bigger impact.</h3>
       <div class="price">₹45,000 <small>– ₹50,000</small></div>
       <p>For businesses seeking a broader digital solution.</p>
-      <a href="#contact" class="price-link">Discuss this package ↗</a>
+      <a href="#contact">DISCUSS PACKAGE ↗</a>
     </article>
   </div>
-  <p class="pricing-note">*Indicative package ranges. Exact deliverables will be confirmed before project commencement. Meta advertising budget is separate and paid by the client.</p>
+  <p class="pricing-note">Indicative package ranges. Final deliverables are confirmed before project commencement. Meta advertising budget is separate and paid by the client.</p>
 </section>
 
-<section class="contact section-pad" id="contact">
-  <div class="contact-box">
-    <div>
-      <span class="eyebrow">LET'S BUILD SOMETHING</span>
-      <h2>Your next big idea<br>starts with a <span>conversation.</span></h2>
-      <p>Tell us about your business and what you want to achieve. Let's explore how BrandNest can help.</p>
-    </div>
-    <div class="contact-action">
-      <a class="btn primary" href="https://wa.me/918863075356?text=Hello%20BrandNest%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
-      <p>Samrat Shubham<br>BrandNest · Digital Solutions</p>
-    </div>
+<section class="contact-section" id="contact">
+  <div class="contact-orb"></div>
+  <div class="contact-content reveal">
+    <span class="section-kicker light-eyebrow">06 / LET'S CREATE SOMETHING MEANINGFUL</span>
+    <h2>Your brand has a story.<br><span>Let's make it stand out.</span></h2>
+    <p>Tell us what you are building. We would love to explore how BrandNest can help bring your vision to life.</p>
+    <a class="btn btn-gold" href="https://wa.me/918863075356?text=Hello%20BrandNest%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Start a Conversation ↗</a>
+    <div class="contact-person">Samrat Shubham <span>BrandNest · Digital Solutions</span></div>
   </div>
 </section>
+
 </main>
 
 <footer class="footer">
-  <a href="#home" class="footer-brand">BrandNest<span>✦</span></a>
-  <p>Thoughtful digital solutions for ambitious businesses.</p>
+  <div class="footer-main">
+    <a href="#home" class="footer-logo"><img src="brandnest-logo.png" alt="BrandNest"></a>
+    <p>Thoughtful digital solutions<br>for ambitious businesses.</p>
+    <a href="https://wa.me/918863075356" target="_blank" rel="noopener">Connect on WhatsApp ↗</a>
+  </div>
   <div class="footer-bottom">
     <span>© <span id="year"></span> BrandNest. All rights reserved.</span>
-    <a href="#home">Back to top ↑</a>
+    <a href="#home">BACK TO TOP ↑</a>
   </div>
 </footer>
 
-<a class="whatsapp-float" href="https://wa.me/918863075356" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">☏</a>
+<a class="whatsapp-float" href="https://wa.me/918863075356" target="_blank" rel="noopener" aria-label="WhatsApp">☏</a>
 
 <script src="script.js"></script>
 </body>
