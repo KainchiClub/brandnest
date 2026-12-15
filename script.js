@@ -5,25 +5,31 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 const menuToggle = document.getElementById("menuToggle");
 const navigation = document.getElementById("navigation");
 
-menuToggle.addEventListener("click", () => {
-  navigation.classList.toggle("open");
-  menuToggle.textContent = navigation.classList.contains("open") ? "×" : "☰";
-});
-
-document.querySelectorAll("#navigation a").forEach(link => {
-  link.addEventListener("click", () => {
-    navigation.classList.remove("open");
-    menuToggle.textContent = "☰";
+if (menuToggle && navigation) {
+  menuToggle.addEventListener("click", () => {
+    navigation.classList.toggle("open");
+    menuToggle.textContent = navigation.classList.contains("open") ? "×" : "☰";
   });
-});
+
+  document.querySelectorAll("#navigation a").forEach(link => {
+    link.addEventListener("click", () => {
+      navigation.classList.remove("open");
+      menuToggle.textContent = "☰";
+    });
+  });
+}
 
 // Footer year
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearElement = document.getElementById("year");
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
 
 // Scroll progress
 const progress = document.getElementById("scrollProgress");
 
 function updateProgress() {
+  if (!progress) return;
   const total = document.documentElement.scrollHeight - window.innerHeight;
   const percent = total > 0 ? (window.scrollY / total) * 100 : 0;
   progress.style.width = percent + "%";
@@ -50,10 +56,10 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   revealElements.forEach(element => revealObserver.observe(element));
 }
 
-// Text fill reveal
+// Text fill animation
 const textFill = document.querySelector(".text-fill");
 
-if (textFill) {
+if (textFill && "IntersectionObserver" in window && !reduceMotion) {
   const textObserver = new IntersectionObserver(entries => {
     if (entries[0].isIntersecting) {
       textFill.classList.add("filled");
@@ -62,6 +68,8 @@ if (textFill) {
   }, { threshold: 0.5 });
 
   textObserver.observe(textFill);
+} else if (textFill) {
+  textFill.classList.add("filled");
 }
 
 // Horizontal portfolio controls
@@ -70,6 +78,8 @@ const next = document.getElementById("workNext");
 const prev = document.getElementById("workPrev");
 
 function movePortfolio(direction) {
+  if (!track) return;
+
   const card = track.querySelector(".work-card");
   if (!card) return;
 
@@ -82,41 +92,43 @@ function movePortfolio(direction) {
   });
 }
 
-next.addEventListener("click", () => movePortfolio(1));
-prev.addEventListener("click", () => movePortfolio(-1));
+if (next) next.addEventListener("click", () => movePortfolio(1));
+if (prev) prev.addEventListener("click", () => movePortfolio(-1));
 
 // Mouse drag for desktop
-let isDragging = false;
-let startX = 0;
-let initialScroll = 0;
+if (track) {
+  let isDragging = false;
+  let startX = 0;
+  let initialScroll = 0;
 
-track.addEventListener("pointerdown", event => {
-  if (event.pointerType !== "mouse" || event.button !== 0) return;
+  track.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
 
-  isDragging = true;
-  startX = event.clientX;
-  initialScroll = track.scrollLeft;
-  track.classList.add("dragging");
-  track.setPointerCapture(event.pointerId);
-});
+    isDragging = true;
+    startX = event.clientX;
+    initialScroll = track.scrollLeft;
+    track.classList.add("dragging");
+    track.setPointerCapture(event.pointerId);
+  });
 
-track.addEventListener("pointermove", event => {
-  if (!isDragging) return;
-  track.scrollLeft = initialScroll - (event.clientX - startX);
-});
+  track.addEventListener("pointermove", event => {
+    if (!isDragging) return;
+    track.scrollLeft = initialScroll - (event.clientX - startX);
+  });
 
-function stopDragging() {
-  isDragging = false;
-  track.classList.remove("dragging");
+  function stopDragging() {
+    isDragging = false;
+    track.classList.remove("dragging");
+  }
+
+  track.addEventListener("pointerup", stopDragging);
+  track.addEventListener("pointercancel", stopDragging);
+  track.addEventListener("lostpointercapture", stopDragging);
 }
 
-track.addEventListener("pointerup", stopDragging);
-track.addEventListener("pointercancel", stopDragging);
-track.addEventListener("lostpointercapture", stopDragging);
-
-// Lightweight hero particle effect
+// Lightweight hero particle animation
 const canvas = document.getElementById("particleCanvas");
-const ctx = canvas.getContext("2d");
+const ctx = canvas ? canvas.getContext("2d") : null;
 
 let particles = [];
 let canvasWidth = 0;
@@ -124,6 +136,8 @@ let canvasHeight = 0;
 let animationFrame = null;
 
 function resizeCanvas() {
+  if (!canvas || !ctx) return;
+
   const rect = canvas.getBoundingClientRect();
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
@@ -147,6 +161,8 @@ function resizeCanvas() {
 }
 
 function drawParticles() {
+  if (!ctx) return;
+
   ctx.clearRect(0, 0, canvasWidth, canvasHeight);
 
   particles.forEach(p => {
@@ -173,15 +189,15 @@ if (!reduceMotion && canvas && ctx) {
   drawParticles();
 
   window.addEventListener("resize", () => {
-    cancelAnimationFrame(animationFrame);
+    if (animationFrame) cancelAnimationFrame(animationFrame);
     resizeCanvas();
     drawParticles();
   });
-} else if (canvas && ctx) {
+} else if (canvas) {
   canvas.style.display = "none";
 }
 
-// Stop animation when tab is hidden
+// Pause animation when browser tab is hidden
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     if (animationFrame) cancelAnimationFrame(animationFrame);
