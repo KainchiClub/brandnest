@@ -30,8 +30,10 @@ const progress = document.getElementById("scrollProgress");
 
 function updateProgress() {
   if (!progress) return;
+
   const total = document.documentElement.scrollHeight - window.innerHeight;
   const percent = total > 0 ? (window.scrollY / total) * 100 : 0;
+
   progress.style.width = percent + "%";
 }
 
